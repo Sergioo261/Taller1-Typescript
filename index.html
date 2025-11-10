@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Listado de Series</title>
+  <!-- Bootstrap 4 -->
+  <link
+    rel="stylesheet"
+    href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
+  >
+</head>
+<body>
+  <div class="container mt-4">
+    <h1 class="mb-4">TV Series</h1>
+
+    <table class="table table-striped">
+      <thead class="thead-dark">
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Channel</th>
+          <th>Seasons</th>
+        </tr>
+      </thead>
+      <tbody id="series-tbody">
+        <!-- Aquí se insertan las filas desde main.ts -->
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="4" id="avg-seasons" class="font-weight-bold"></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <script src="dist/Serie.js"></script>
+  <script src="dist/Data.js"></script>
+  <script src="dist/Main.js"></script>
+</body>
+</html>
