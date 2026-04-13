@@ -1,12 +1,17 @@
 "use strict";
-var seriesTbody = document.getElementById("series-tbody");
-var averageSeasonsElement = document.getElementById("average-seasons");
+const seriesTbody = document.getElementById("series-tbody");
+const averageSeasonsElement = document.getElementById("average-seasons");
 renderSeriesInTable(series);
 renderAverageSeasons(series);
 function renderSeriesInTable(seriesList) {
-    seriesList.forEach(function (serie) {
-        var trElement = document.createElement("tr");
-        trElement.innerHTML = "\n      <th scope=\"row\">".concat(serie.id, "</th>\n      <td>").concat(serie.name, "</td>\n      <td>").concat(serie.channel, "</td>\n      <td>").concat(serie.seasons, "</td>\n    ");
+    seriesList.forEach((serie) => {
+        const trElement = document.createElement("tr");
+        trElement.innerHTML = `
+      <th scope="row">${serie.id}</th>
+      <td>${serie.name}</td>
+      <td>${serie.channel}</td>
+      <td>${serie.seasons}</td>
+    `;
         seriesTbody.appendChild(trElement);
     });
 }
@@ -15,8 +20,8 @@ function renderAverageSeasons(seriesList) {
         "Seasons average: " + calculateAverageSeasons(seriesList).toFixed(0);
 }
 function calculateAverageSeasons(seriesList) {
-    var totalSeasons = 0;
-    seriesList.forEach(function (serie) {
+    let totalSeasons = 0;
+    seriesList.forEach((serie) => {
         totalSeasons += serie.seasons;
     });
     return totalSeasons / seriesList.length;
