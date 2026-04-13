@@ -1,52 +1,33 @@
-const seriesTbody = document.getElementById("series-tbody") as HTMLTableSectionElement;
-const avgSeasonsElm = document.getElementById("avg-seasons") as HTMLTableCellElement;
+const seriesTbody: HTMLElement = document.getElementById("series-tbody")!;
+const averageSeasonsElement: HTMLElement = document.getElementById("average-seasons")!;
 
-// Llamar funciones principales
 renderSeriesInTable(series);
-showAverageSeasons(series);
+renderAverageSeasons(series);
 
-/**
- * Pone las series en la tabla
- */
 function renderSeriesInTable(seriesList: Serie[]): void {
-  console.log("Rendering series...");
-  seriesTbody.innerHTML = "";
-
-  seriesList.forEach(serie => {
-    let trElement: HTMLTableRowElement = document.createElement("tr");
-
-    let tdId: HTMLTableCellElement = document.createElement("td");
-    tdId.innerText = serie.id.toString();
-
-    let tdName: HTMLTableCellElement = document.createElement("td");
-    tdName.innerText = serie.name;
-
-    let tdChannel: HTMLTableCellElement = document.createElement("td");
-    tdChannel.innerText = serie.channel;
-
-    let tdSeasons: HTMLTableCellElement = document.createElement("td");
-    tdSeasons.innerText = serie.seasons.toString();
-
-    trElement.appendChild(tdId);
-    trElement.appendChild(tdName);
-    trElement.appendChild(tdChannel);
-    trElement.appendChild(tdSeasons);
-
+  seriesList.forEach((serie: Serie) => {
+    const trElement: HTMLTableRowElement = document.createElement("tr");
+    trElement.innerHTML = `
+      <th scope="row">${serie.id}</th>
+      <td>${serie.name}</td>
+      <td>${serie.channel}</td>
+      <td>${serie.seasons}</td>
+    `;
     seriesTbody.appendChild(trElement);
   });
 }
 
-/**
- * Calcula y muestra el promedio de temporadas
- */
-function showAverageSeasons(seriesList: Serie[]): void {
-  if (seriesList.length === 0) {
-    avgSeasonsElm.innerText = "No hay series registradas.";
-    return;
-  }
+function renderAverageSeasons(seriesList: Serie[]): void {
+  averageSeasonsElement.innerText =
+    "Seasons average: " + calculateAverageSeasons(seriesList).toFixed(0);
+}
 
-  const totalSeasons = seriesList.reduce((acc, serie) => acc + serie.seasons, 0);
-  const average = totalSeasons / seriesList.length;
+function calculateAverageSeasons(seriesList: Serie[]): number {
+  let totalSeasons: number = 0;
 
-  avgSeasonsElm.innerText = `Promedio de temporadas: ${average.toFixed(2)}`;
+  seriesList.forEach((serie: Serie) => {
+    totalSeasons += serie.seasons;
+  });
+
+  return totalSeasons / seriesList.length;
 }

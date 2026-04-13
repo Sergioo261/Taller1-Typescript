@@ -2,39 +2,35 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>Listado de Series</title>
-  <!-- Bootstrap 4 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TV Series</title>
   <link
     rel="stylesheet"
     href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
-  >
+  />
 </head>
 <body>
   <div class="container mt-4">
-    <h1 class="mb-4">TV Series</h1>
-
-    <table class="table table-striped">
-      <thead class="thead-dark">
-        <tr>
-          <th>#</th>
-          <th>Name</th>
-          <th>Channel</th>
-          <th>Seasons</th>
-        </tr>
-      </thead>
-      <tbody id="series-tbody">
-        <!-- Aquí se insertan las filas desde main.ts -->
-      </tbody>
-      <tfoot>
-        <tr>
-          <td colspan="4" id="avg-seasons" class="font-weight-bold"></td>
-        </tr>
-      </tfoot>
-    </table>
+    <div class="col-md-8 p-0">
+      <div class="bg-info text-white font-weight-bold px-3 py-2">
+        TV Series
+      </div>
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">Name</th>
+            <th scope="col">Channel</th>
+            <th scope="col">Seasons</th>
+          </tr>
+        </thead>
+        <tbody id="series-tbody"></tbody>
+      </table>
+      <p id="average-seasons" class="font-weight-bold"></p>
+    </div>
   </div>
-
-  <script src="dist/Serie.js"></script>
-  <script src="dist/Data.js"></script>
-  <script src="dist/Main.js"></script>
+  <script src="./dist/Serie.js"></script>
+  <script src="./dist/Data.js"></script>
+  <script src="./dist/Main.js"></script>
 </body>
 </html>
